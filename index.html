@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bishal Art Shop</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="project.css">
+</head>
+<body>
+    <!-- Header / Navigation -->
+    <header class="header">
+        <div class="logo">Bishal <span>Art</span></div>
+        <nav class="nav">
+            <a href="#gallery">Gallery</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+            <button class="cart-btn" id="cartBtn">
+                Cart (<span id="cartCount">0</span>)
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Original Art & Drawings by Bishal</h1>
+            <p>Discover hand-drawn illustrations, digital art, and custom commissions.</p>
+            <a href="#gallery" class="btn-primary">View Gallery</a>
+        </div>
+    </section>
+
+    <!-- Gallery section -->
+    <section id="gallery" class="section">
+        <h2>Gallery</h2>
+        <p class="section-subtitle">Click “Add to Cart” to create an order list.</p>
+
+        <div class="gallery-grid" id="galleryGrid">
+            <!-- Art card 1 -->
+            <div class="art-card" data-id="1" data-title="Sunset Dreams" data-price="80">
+                <div class="art-image placeholder">
+                    <span>Artwork 1</span>
+                </div>
+                <h3>Sunset Dreams</h3>
+                <p class="art-price">$80</p>
+                <p class="art-desc">Warm-toned landscape with a peaceful sunset.</p>
+                <button class="btn-secondary add-to-cart">Add to Cart</button>
+            </div>
+
+            <!-- Art card 2 -->
+            <div class="art-card" data-id="2" data-title="Urban Night" data-price="120">
+                <div class="art-image placeholder">
+                    <span>Artwork 2</span>
+                </div>
+                <h3>Urban Night</h3>
+                <p class="art-price">$120</p>
+                <p class="art-desc">Moody cityscape with neon lights.</p>
+                <button class="btn-secondary add-to-cart">Add to Cart</button>
+            </div>
+
+            <!-- Art card 3 -->
+            <div class="art-card" data-id="3" data-title="Quiet Forest" data-price="95">
+                <div class="art-image placeholder">
+                    <span>Artwork 3</span>
+                </div>
+                <h3>Quiet Forest</h3>
+                <p class="art-price">$95</p>
+                <p class="art-desc">Calm forest scene with detailed line work.</p>
+                <button class="btn-secondary add-to-cart">Add to Cart</button>
+            </div>
+
+            <!-- Art card 4 -->
+            <div class="art-card" data-id="4" data-title="Portrait Study" data-price="150">
+                <div class="art-image placeholder">
+                    <span>Artwork 4</span>
+                </div>
+                <h3>Portrait Study</h3>
+                <p class="art-price">$150</p>
+                <p class="art-desc">Expressive portrait drawing in pencil and ink.</p>
+                <button class="btn-secondary add-to-cart">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About section -->
+    <section id="about" class="section section-alt">
+        <h2>About the Artist</h2>
+        <p>
+            I’m Bishal, an independent artist creating original drawings, paintings, and digital illustrations.
+            Each piece is crafted with attention to detail and emotion. I also accept custom commissions
+            for portraits, album covers, and more.
+        </p>
+    </section>
+
+    <!-- Contact / Order inquiry section -->
+    <section id="contact" class="section">
+        <h2>Contact / Order Inquiry</h2>
+        <p class="section-subtitle">
+            Fill out the form below. Your selected artworks (cart) will be included in the message.
+        </p>
+
+        <form id="contactForm" class="contact-form">
+            <div class="form-group">
+                <label for="name">Name*</label>
+                <input id="name" name="name" type="text" required placeholder="Your name">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email*</label>
+                <input id="email" name="email" type="email" required placeholder="you@example.com">
+            </div>
+
+            <div class="form-group">
+                <label for="message">Message / Request*</label>
+                <textarea id="message" name="message" rows="4" required
+                          placeholder="Tell me what you’re interested in, or describe your custom request."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Cart Summary (read-only)</label>
+                <textarea id="cartSummary" rows="4" readonly
+                          placeholder="Your selected artworks will appear here."></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary">Send Inquiry</button>
+            <p id="formStatus" class="form-status"></p>
+        </form>
+    </section>
+
+    <!-- Cart modal -->
+    <div class="cart-modal hidden" id="cartModal">
+        <div class="cart-modal-content">
+            <button class="cart-close" id="cartClose">&times;</button>
+            <h3>Your Cart</h3>
+            <div id="cartItems"></div>
+            <p class="cart-total">Total: $<span id="cartTotal">0</span></p>
+            <p class="cart-note">This is not a payment. You can send an order request using the contact form.</p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>© <span id="year"></span> Bishal Art. All rights reserved.</p>
+    </footer>
+
+    <script src="project.js"></script>
+</body>
+</html>
